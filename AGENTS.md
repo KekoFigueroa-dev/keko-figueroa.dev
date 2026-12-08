@@ -103,4 +103,4 @@ Visual reference: [matrix-themed-sprint-planner](https://github.com/KekoFigueroa
 - Hero prompt: `keko@keko-figueroa.dev:~$ whoami`
 - Hero role headline: "Back-end / AI engineer for payments"
 - Hero subhead: APIs/data workflows that are idempotent, observable, and safe under failure
-- Hero CTA: payments-adjacent contact ask → `/contact`
+- Hero CTA: "Building something payments-adjacent? Get in touch." → `/contact`
