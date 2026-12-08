@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Keko-Figueroa.Dev — Back-end, Data &amp; AI{% endblock %}
+{% block title %}Back-end / AI engineer for payments — Keko-Figueroa.Dev{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -14,26 +14,44 @@
     height="120"
   />
   <p class="hero-prompt mono">{{ hero_prompt }}</p>
-  <h1>{{ site_name }}</h1>
-  <a class="hero-email mono" href="mailto:{{ site_email }}">{{ site_email }}</a>
-  <p class="hero-subhead">Back-end, Data &amp; AI engineer building reliable systems—especially where money moves.</p>
-  <p class="hero-support mono">Python · SQL · Linux • APIs, pipelines, and AI agents that ship.</p>
+  <p class="hero-brand mono">{{ site_name }}</p>
+  <h1>Back-end / AI engineer for payments</h1>
+  <p class="hero-subhead">
+    I design APIs and data workflows that are idempotent, observable, and safe under failure—
+    especially for payments-adjacent systems.
+  </p>
+  <p class="hero-support mono">Python · SQL · Linux • Reliable backend services, not just demos.</p>
+  <p class="hero-cta-wrap">
+    <a class="hero-cta" href="{{ url_for('contact') }}">Building something payments-adjacent? Email me about backend reliability.</a>
+  </p>
+  <p class="hero-email-line mono">
+    Or write directly:
+    <a class="hero-email" href="mailto:{{ site_email }}">{{ site_email }}</a>
+  </p>
+  <p class="hero-terminal-note">
+    Optional: press <kbd>c</kbd> for a retro terminal to browse this portfolio, switch themes, or launch Snake.
+  </p>
 </section>
 
 <section class="section">
   <h2 class="section-title">Featured Projects</h2>
+  <p class="section-lead">Start with the payments-adjacent MVP, then architecture and case studies.</p>
   <div class="card-grid">
     {% for project in projects %}
-    {% set primary_cta = "Open project page →" %}
+    {% set primary_cta = "Read project details →" %}
     {% if project.type == "case_study" %}
       {% set primary_cta = "Read case study →" %}
     {% elif project.type == "this_site" %}
       {% set primary_cta = "View project →" %}
     {% endif %}
+    {% set live_label = "Live demo" %}
+    {% if project.type == "this_site" %}
+      {% set live_label = "Open live site" %}
+    {% endif %}
     <article class="card">
-      {% if project.type == "private" %}
-      <span class="badge badge-progress">Private repo</span>
-      {% endif %}
+      <ul class="badge-list" aria-label="Project badges">
+        <li><span class="badge">{{ project.status_label }}</span></li>
+      </ul>
       <h3 class="card-title"><a href="{{ url_for('project_detail', slug=project.slug) }}">{{ project.title }}</a></h3>
       <p class="card-oneliner">{{ project.short_summary }}</p>
       <ul class="card-points">
@@ -42,8 +60,10 @@
         {% endfor %}
       </ul>
       <div class="card-links">
-        {% if project.live_url %}
-        <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live demo</a>
+        {% if project.live_url and project.type != "this_site" %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">{{ live_label }}</a>
+        {% elif project.live_url and project.type == "this_site" %}
+        <a href="{{ project.live_url }}" rel="noopener noreferrer">{{ live_label }}</a>
         {% endif %}
         {% if project.repo_url %}
         <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">{{ project.repo_label or "Repo" }}</a>
@@ -60,6 +80,7 @@
 
 <section class="section">
   <h2 class="section-title">Latest writing</h2>
+  <p class="section-lead">Reliability notes for systems where money and data move.</p>
   <ul class="post-list">
     {% for post in posts %}
     <li class="post-item">

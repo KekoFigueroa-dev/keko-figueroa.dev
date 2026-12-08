@@ -42,9 +42,9 @@ Portfolio repo for **Keko-Figueroa.Dev** (domain: keko-figueroa.dev).
 
 ## Project lineup (`PROJECTS` order in `app.py`)
 
-1. **keko-figueroa.dev** (this site) — live + repo; terminal + snake
-2. **Matrix-themed Sprint Planner** — live demo + repo
-3. **token_e-sports_betting** (in progress) — private repo
+1. **Token E-Sports Betting** — shipped; public repo (payments-adjacent sandbox MVP)
+2. **keko-figueroa.dev** (this site) — live + repo; terminal + snake
+3. **Matrix-themed Sprint Planner** — live demo + repo
 4. **DEUNA Payments Flow** (case study) — last; repo only, docs-first
 
 ## Blog (static-first)
@@ -101,5 +101,6 @@ Visual reference: [matrix-themed-sprint-planner](https://github.com/KekoFigueroa
 - Email: keko@keko-figueroa.dev
 - Skills: Python, SQL, Linux
 - Hero prompt: `keko@keko-figueroa.dev:~$ whoami`
-- Hero subhead: "Back-end, Data & AI engineer building reliable systems—especially where money moves."
-- Support: "Python · SQL · Linux • APIs, pipelines, and AI agents that ship."
+- Hero role headline: "Back-end / AI engineer for payments"
+- Hero subhead: APIs/data workflows that are idempotent, observable, and safe under failure
+- Hero CTA: payments-adjacent contact ask → `/contact`

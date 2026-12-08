@@ -264,26 +264,40 @@ a:hover {
 
 .hero-prompt {
   color: var(--matrix-0);
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.45rem;
   text-shadow: var(--glow);
+}
+
+.hero-brand {
+  margin: 0 0 0.75rem;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
 }
 
 .hero h1 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
   font-family: var(--font-mono);
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-size: clamp(1.35rem, 4.2vw, 2.1rem);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--matrix-0);
   text-shadow: var(--glow);
+  max-width: 22ch;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.25;
+}
+
+.hero-email-line {
+  margin: 0.85rem 0 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
 }
 
 .hero-email {
-  display: inline-block;
-  margin: 0 0 1.25rem;
   color: var(--text-1);
-  font-size: 0.95rem;
 }
 
 .hero-email:hover {
@@ -292,17 +306,58 @@ a:hover {
 }
 
 .hero-subhead {
-  margin: 0 0 1rem;
+  margin: 0 auto 1rem;
   font-size: 1.05rem;
   color: var(--text-0);
-  max-width: 34rem;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 36rem;
 }
 
 .hero-support {
   margin: 0;
   color: var(--text-2);
+}
+
+.hero-cta-wrap {
+  margin: 1.35rem 0 0;
+}
+
+.hero-cta {
+  display: inline-block;
+  max-width: 28rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--accent-0);
+  border-radius: 6px;
+  background: rgba(255, 79, 216, 0.08);
+  color: var(--text-0);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  color: var(--matrix-0);
+  border-color: var(--matrix-0);
+  text-decoration: none;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.hero-terminal-note {
+  margin: 1.15rem auto 0;
+  max-width: 34rem;
+  color: var(--text-2);
+  font-size: 0.88rem;
+}
+
+.hero-terminal-note kbd {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--matrix-0);
 }
 
 /* ── Sections ── */
@@ -311,7 +366,7 @@ a:hover {
 }
 
 .section-title {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 600;
@@ -321,6 +376,13 @@ a:hover {
   padding-bottom: 0.5rem;
   border-bottom: 1px dashed var(--border-bright);
   text-shadow: 0 0 16px rgba(0, 255, 65, 0.2);
+}
+
+.section-lead {
+  margin: 0 0 1.25rem;
+  color: var(--text-1);
+  font-size: 0.95rem;
+  max-width: 40rem;
 }
 
 .section-cta {
@@ -555,6 +617,43 @@ a:hover {
 
 .case-section li {
   margin-bottom: 0.35rem;
+}
+
+.proof-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.proof-item {
+  padding: 0.85rem 0.95rem;
+  border: 1px dashed var(--border-0);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.proof-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  color: var(--matrix-0);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.proof-item p {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 0.95rem;
+}
+
+.project-contact-cta {
+  margin: 2rem 0 0;
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .proof-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /* ── Post lists ── */
@@ -983,6 +1082,10 @@ html[data-theme="nord"] {
 }
 
 /* ── Terminal overlay (Ship A) ── */
+.terminal-overlay[hidden] {
+  display: none !important;
+}
+
 .terminal-overlay {
   position: fixed;
   right: 1.25rem;

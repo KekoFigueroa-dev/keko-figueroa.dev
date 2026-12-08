@@ -43,12 +43,106 @@ limiter = Limiter(
 # Project content is intentionally in code (static-first). Keep slugs stable for URLs.
 PROJECTS = [
     {
+        "slug": "token-e-sports-betting",
+        "title": "Token E-Sports Betting",
+        "terminal_aliases": [
+            "Token_name_esports",
+            "token_name_esports",
+            "token_e-sports_betting",
+        ],
+        "type": "deployed",
+        "status_label": "Shipped",
+        "short_summary": (
+            "Sandbox e-sports betting MVP that ships the wallet → bet → settle loop "
+            "on internal test tokens, with idempotent APIs and a payments-adjacent "
+            "deposit architecture (mock provider today)."
+        ),
+        "oneliner": (
+            "A public, cloneable Django + Next.js MVP for CS2 winner bets: ledger wallet, "
+            "idempotent bet placement, settlement, and mock deposits—no real money."
+        ),
+        "live_url": None,
+        "repo_url": "https://github.com/KekoFigueroa-dev/token_e-sports_betting",
+        "repo_label": "Repo",
+        "key_points": [
+            "Sandbox tokens only (not cash, not crypto, not withdrawable)",
+            "Idempotency-Key on bets and deposits; append-only ledger entries",
+            "Payments-adjacent mock provider shaped for a future PSP swap",
+        ],
+        "problem": (
+            "Betting prototypes often skip wallet invariants and payment failure modes, "
+            "then need expensive rewrites when deposits, retries, and settlement become real."
+        ),
+        "key_decision": (
+            "Keep tokens as internal sandbox units and model deposits with a "
+            "provider-shaped payment layer (mock PSP + PaymentTransaction state machine) "
+            "so wallet and betting stay stable if a real orchestrator is added later."
+        ),
+        "what_could_fail": (
+            "Duplicate bet or deposit requests double-moving balances; settling a match "
+            "without a clear winner; replaying a provider callback after a payment is "
+            "already terminal."
+        ),
+        "how_verified": (
+            "Documented local verification in the public repo: Django check/migrate, "
+            "wallet grant with idempotent re-runs, bet placement with Idempotency-Key "
+            "replay (200, no second debit), mock deposit settle via simulate-callback, "
+            "and settlement management commands. Clone the repo and run those smoke paths."
+        ),
+        "what_it_is": (
+            "A monorepo MVP (Next.js UI + Django API) that proves the end-to-end "
+            "sandbox loop for CS2 winner-only bets: auth, ledger wallet, match catalog "
+            "(GRID optional), bet placement, settlement/voids, and mock deposits. "
+            "Live PSP HTTP is deferred; the architecture stays payments-adjacent."
+        ),
+        "constraints": [
+            "Sandbox-only balances—no real funds and no withdrawable cash.",
+            "No external PSP credentials required to run or demo locally.",
+            "Must stay cloneable and verifiable from the public repository.",
+        ],
+        "architecture": (
+            "Split frontend and API in one repo. Wallet balances are derived from "
+            "append-only ledger entries. Bets and deposits require Idempotency-Key. "
+            "Deposits use a mock provider and PaymentTransaction states so a future "
+            "PSP can replace the mock without rewriting betting."
+        ),
+        "architecture_points": [
+            "Frontend: Next.js + TypeScript",
+            "Backend: Django + Django REST Framework",
+            "Auth: Django sessions",
+            "Database: PostgreSQL",
+            "Match data: GRID Open Access API (CS2; Dota 2 planned)",
+            "Payments: mock provider (`NUVEI_MODE=mock`); real PSP HTTP deferred",
+            "Repo shape: frontend/ + django-backend/ + docs/ + infra/",
+        ],
+        "key_decisions": [
+            "Treat internal tokens as test units only (no real-money semantics).",
+            "Require Idempotency-Key for bet placement and deposit creation.",
+            "Shape deposits like a PSP early (mock today) instead of bolting payments on later.",
+            "Keep settlement operator-driven via management commands for the MVP demo path.",
+        ],
+        "what_shipped": [
+            "Session auth, registration, and wallet APIs with ledger-derived balances.",
+            "CS2 match catalog sync path, bet placement, settlement, and undecided voids.",
+            "Mock deposit flow with idempotent create + terminal-status guards.",
+            "Public repository with local setup and smoke-test recipes.",
+        ],
+        "what_next": [
+            "Optional real PSP HTTP when commercial onboarding unblocks.",
+            "Deeper markets (parlays/stats) and scheduled GRID ingestion.",
+        ],
+        "notes": [
+            "Public repo for local demo—does not claim a hosted production deployment.",
+            "Payments-adjacent: mock deposits today; architecture prepared for a future PSP.",
+        ],
+    },
+    {
         "slug": "keko-figueroa-dev-portfolio",
         "title": "keko-figueroa.dev",
         "type": "this_site",
         "status_label": "Live",
         "short_summary": (
-            "This repo and live site: Flask/Jinja SSR, hardened contact pipeline, "
+            "This repo and live site: Flask/Jinja SSR, layered contact bot protection, "
             "and a retro-style in-page terminal with themes and a lazy-loaded snake game—"
             "all without a CMS or database."
         ),
@@ -63,7 +157,7 @@ PROJECTS = [
         "key_points": [
             "SSR: Flask + Jinja, in-memory PROJECTS/POSTS, Gunicorn on Render + Cloudflare",
             "Contact: Postmark HTTP API, Turnstile, Flask-Limiter (IP), honeypot field",
-            "Terminal: lazy-loaded overlay, virtual cd/ls/open, 4 themes, canvas snake (B1)",
+            "Optional terminal: navigate the site, switch themes, and play Snake (lazy-loaded)",
         ],
         "problem": (
             "Most portfolios optimize for visuals and hide how things are built. I needed "
@@ -98,8 +192,8 @@ PROJECTS = [
             "Hosting: Render web service; Cloudflare for DNS, TLS, Turnstile widget",
             "Content: `PROJECTS`, `POSTS`, `SITE_PAGES` in `app.py`; templates in `templates/`",
             "Contact: `POST /contact` → Turnstile verify → Flask-Limiter → Postmark API",
-            "Terminal (Ship A): overlay UI, command parser, virtual cwd, `localStorage` layout + theme",
-            "Games (Ship B1): `KekoGameHost` + `snake` factory; full-body canvas; wrap-around edges",
+            "Terminal: overlay UI, command parser, browseable site paths, `localStorage` layout + theme",
+            "Snake mini-game: lazy-loaded canvas host, full-terminal play mode, wrap-around edges",
             "Docs: ADRs `0001`–`0009`, deploy/testing checklists under `docs/`",
         ],
         "key_decisions": [
@@ -184,73 +278,6 @@ PROJECTS = [
         "what_next": [
             "Velocity/burndown insights for planning quality.",
             "More team automation hooks around sprint lifecycle events.",
-        ],
-    },
-    {
-        "slug": "token-e-sports-betting",
-        "title": "token_e-sports_betting (Token_name_esports)",
-        "terminal_aliases": ["Token_name_esports", "token_name_esports"],
-        "type": "private",
-        "status_label": "In progress",
-        "short_summary": (
-            "Sandbox-first e-sports betting MVP validating wallet + betting + "
-            "settlement while keeping payments architecture production-ready."
-        ),
-        "oneliner": (
-            "Sandbox e-sports betting MVP built to prove the core loop (wallet + "
-            "betting + settlement) while keeping the system payment-ready from day one."
-        ),
-        "live_url": None,
-        # Private repository: no public URL by design.
-        "repo_url": None,
-        "repo_label": "Private repo",
-        "key_points": [
-            "Sandbox-first tokens (not real money, not crypto, not withdrawable cash)",
-            "Nuvei included as orchestrator from day one in test mode",
-            "Monorepo with frontend/, django-backend/, docs/, infra/",
-        ],
-        "problem": (
-            "Betting MVPs often prototype too quickly, then need painful rewrites when "
-            "wallet and payment constraints become real."
-        ),
-        "what_it_is": (
-            "A sandbox e-sports betting MVP to prove the full loop—wallet, betting, "
-            "settlement—while preserving a path to production payments."
-        ),
-        "constraints": [
-            "Sandbox-first launch only (no real funds).",
-            "Needs payment-grade controls even before go-live.",
-            "Must remain implementation-friendly as a solo build.",
-        ],
-        "architecture": (
-            "Split web and API apps in a monorepo, with payment and data contracts "
-            "documented early to avoid cornering future production rollout."
-        ),
-        "architecture_points": [
-            "Frontend: Next.js + TypeScript",
-            "Backend: Django + Django REST Framework",
-            "Auth: Django sessions",
-            "Database: PostgreSQL",
-            "Match data (initial): GRID Open Access API",
-            "Payments orchestrator: Nuvei (test mode from early MVP)",
-            "Repo shape: frontend/ + django-backend/ + docs/ + infra/",
-        ],
-        "key_decisions": [
-            "Treat internal tokens as test units only (no real money semantics).",
-            "Model payment orchestration early with Nuvei test mode, not as a late integration.",
-            "Design wallet and settlement flows for traceability from day one.",
-        ],
-        "what_shipped": [
-            "Core architecture skeleton and contracts for wallet + betting loop.",
-            "Sandbox-first operational framing and payments integration plan.",
-        ],
-        "what_next": [
-            "Public write-up and screenshots once milestones stabilize.",
-            "Incremental hardening of ledger/idempotency/reconciliation paths.",
-        ],
-        "notes": [
-            "Private repo — summary available here, details on request.",
-            "Current state: in progress (active build).",
         ],
     },
     {

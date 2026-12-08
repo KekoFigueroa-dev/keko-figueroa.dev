@@ -4,10 +4,16 @@
 
 **Display order** is the list order in `app.py` (used on `/`, `/projects`, project pager, and terminal `projects`):
 
-1. `keko-figueroa-dev-portfolio` (this site)
-2. `matrix-themed-sprint-planner`
-3. `token-e-sports-betting`
+1. `token-e-sports-betting` (payments-adjacent MVP — homepage lead)
+2. `keko-figueroa-dev-portfolio` (this site)
+3. `matrix-themed-sprint-planner`
 4. `deuna-payments-flow` (case study — always last)
+
+Optional evidence fields (when present, project detail shows an Evidence block):
+
+- `key_decision`
+- `what_could_fail`
+- `how_verified`
 
 Each project object is expected to include:
 

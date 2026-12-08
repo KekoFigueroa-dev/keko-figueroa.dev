@@ -15,7 +15,11 @@
     <p class="case-oneliner">{{ project.oneliner }}</p>
     <div class="card-links">
       {% if project.live_url %}
-      <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live demo</a>
+        {% if project.type == "this_site" %}
+        <a href="{{ project.live_url }}">Open live site</a>
+        {% else %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live demo</a>
+        {% endif %}
       {% endif %}
       {% if project.repo_url %}
       <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">{{ project.repo_label or "Repo" }}</a>
@@ -26,10 +30,40 @@
   </div>
 
   <div class="case-sections">
+    {% if project.key_decision or project.what_could_fail or project.how_verified %}
+    <section class="case-section proof-block" aria-label="Engineering evidence">
+      <h2 class="mono case-label">Evidence</h2>
+      <div class="proof-grid">
+        <div class="proof-item">
+          <h3 class="mono proof-label">Problem</h3>
+          <p>{{ project.problem }}</p>
+        </div>
+        {% if project.key_decision %}
+        <div class="proof-item">
+          <h3 class="mono proof-label">Key decision</h3>
+          <p>{{ project.key_decision }}</p>
+        </div>
+        {% endif %}
+        {% if project.what_could_fail %}
+        <div class="proof-item">
+          <h3 class="mono proof-label">What could fail</h3>
+          <p>{{ project.what_could_fail }}</p>
+        </div>
+        {% endif %}
+        {% if project.how_verified %}
+        <div class="proof-item">
+          <h3 class="mono proof-label">How it was verified</h3>
+          <p>{{ project.how_verified }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% else %}
     <section class="case-section">
       <h2 class="mono case-label">Problem</h2>
       <p>{{ project.problem }}</p>
     </section>
+    {% endif %}
 
     <section class="case-section">
       <h2 class="mono case-label">What it is</h2>
@@ -96,6 +130,10 @@
     {% endif %}
   </div>
 </article>
+
+<p class="project-contact-cta">
+  <a class="hero-cta" href="{{ url_for('contact') }}">Building something payments-adjacent? Email me about backend reliability.</a>
+</p>
 
 <nav class="project-pager" aria-label="Project pagination">
   {% if prev_project %}
